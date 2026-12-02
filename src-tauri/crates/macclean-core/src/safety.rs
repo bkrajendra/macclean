@@ -280,6 +280,22 @@ pub fn is_protected<P: AsRef<Path>>(path: P) -> bool {
     false
 }
 
+/// The per-user temp/cache buckets macOS manages itself: the direct children of
+/// `/private/var/folders` (e.g. `/private/var/folders/6h`). They are still
+/// reported — they take real space — but are *locked*: never selectable, never
+/// deleted, and not counted as reclaimable. macOS owns and recreates them and
+/// SIP refuses most removals anyway. Deeper paths (e.g. a process's own
+/// `$TMPDIR/...`) are not matched.
+pub fn is_os_managed<P: AsRef<Path>>(path: P) -> bool {
+    const ROOTS: &[&str] = &["/private/var/folders", "/var/folders"];
+    let is_bucket = |p: &Path| {
+        p.parent()
+            .is_some_and(|parent| ROOTS.iter().any(|r| parent == Path::new(r)))
+    };
+    let path = path.as_ref();
+    is_bucket(path) || is_bucket(&real(path))
+}
+
 /// True if `path` (an already-`lstat`-known symlink or not) should have only its
 /// own entry removed, never be traversed. Symlinks are always link-only.
 pub fn is_link_only(is_symlink: bool) -> bool {
@@ -324,6 +340,15 @@ mod tests {
         assert!(is_within("/a/b", "/a/b"));
         assert!(!is_within("/a/b", "/a/bc"));
         assert!(!is_within("/a/b", "/a"));
+    }
+
+    #[test]
+    fn var_folders_is_os_managed() {
+        assert!(is_os_managed("/private/var/folders/6h"));
+        assert!(is_os_managed("/var/folders/6h"));
+        assert!(!is_os_managed("/var/folders/6h/abc/T/tmp"));
+        assert!(!is_os_managed("/private/var/log/foo"));
+        assert!(!is_os_managed("/Library/Caches/com.example"));
     }
 
     #[test]

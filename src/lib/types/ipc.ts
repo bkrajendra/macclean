@@ -40,6 +40,8 @@ export interface ScanCandidate {
 	isSymlink: boolean;
 	category: Category;
 	ruleLabel: string;
+	/** macOS-managed location: shown for information, never selectable or deleted. */
+	locked?: boolean;
 }
 
 export type ScanState = 'idle' | 'scanning' | 'completed' | 'cancelled' | 'failed';

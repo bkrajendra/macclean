@@ -71,12 +71,15 @@ class ScanStore {
 	selectedCount = $derived.by(() => this.selectedItems.length);
 
 	totalBytes = $derived.by(
-		() => this.summary?.totalBytes ?? this.progress?.bytesFound ?? sumBytes(this.candidates)
+		() =>
+			this.summary?.totalBytes ??
+			this.progress?.bytesFound ??
+			sumBytes(this.candidates.filter((c) => !c.locked))
 	);
 	totalCount = $derived.by(() => this.summary?.totalCount ?? this.candidates.length);
 
 	allVisibleSelected = $derived.by(() => {
-		const v = this.visible;
+		const v = this.visible.filter((c) => !c.locked);
 		return v.length > 0 && v.every((c) => this.selectedIds.has(c.id));
 	});
 
@@ -108,7 +111,7 @@ class ScanStore {
 			},
 			onCandidates: (batch) => {
 				this.candidates = this.candidates.concat(batch);
-				for (const c of batch) this.selectedIds.add(c.id);
+				for (const c of batch) if (!c.locked) this.selectedIds.add(c.id);
 			},
 			onProgress: (p) => {
 				this.progress = p;
@@ -154,24 +157,27 @@ class ScanStore {
 	}
 
 	// ---- selection ----
+	#isLocked(id: string) {
+		return this.candidates.some((c) => c.id === id && c.locked);
+	}
 	toggle(id: string) {
 		if (this.selectedIds.has(id)) this.selectedIds.delete(id);
-		else this.selectedIds.add(id);
+		else if (!this.#isLocked(id)) this.selectedIds.add(id);
 	}
 	select(id: string) {
-		this.selectedIds.add(id);
+		if (!this.#isLocked(id)) this.selectedIds.add(id);
 	}
 	deselect(id: string) {
 		this.selectedIds.delete(id);
 	}
 	selectAllVisible() {
-		for (const c of this.visible) this.selectedIds.add(c.id);
+		for (const c of this.visible) if (!c.locked) this.selectedIds.add(c.id);
 	}
 	deselectAllVisible() {
 		for (const c of this.visible) this.selectedIds.delete(c.id);
 	}
 	selectAll() {
-		for (const c of this.candidates) this.selectedIds.add(c.id);
+		for (const c of this.candidates) if (!c.locked) this.selectedIds.add(c.id);
 	}
 	selectNone() {
 		this.selectedIds.clear();

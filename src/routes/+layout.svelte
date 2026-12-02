@@ -53,7 +53,7 @@
 
 <div class="flex h-screen flex-col overflow-hidden">
 	<TitleBar />
-	<main class="flex flex-1 flex-col overflow-y-auto px-4 pb-5 sm:px-6">
+	<main class="flex flex-1 flex-col overflow-y-auto px-5 pb-5 sm:px-7">
 		{@render children()}
 	</main>
 	<VersionFooter />

@@ -146,6 +146,10 @@ pub struct ScanCandidate {
     pub category: Category,
     /// Human label for the matched rule, e.g. "Node modules".
     pub rule_label: String,
+    /// Shown for information only: macOS manages this location and won't let
+    /// it be removed, so it can't be selected and isn't counted as reclaimable.
+    #[serde(default)]
+    pub locked: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

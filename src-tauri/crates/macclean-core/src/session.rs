@@ -50,7 +50,13 @@ impl StoredCandidate {
             is_symlink: self.is_symlink,
             category: self.category,
             rule_label: self.label.clone(),
+            locked: self.is_locked(),
         }
+    }
+
+    /// See [`safety::is_os_managed`].
+    pub fn is_locked(&self) -> bool {
+        safety::is_os_managed(&self.path)
     }
 }
 
@@ -185,7 +191,7 @@ impl SessionStore {
         }
 
         // 4 & 8. path is still not protected
-        if safety::is_protected(&cand.path) {
+        if safety::is_protected(&cand.path) || cand.is_locked() {
             return Err(DeleteStatus::Protected);
         }
 

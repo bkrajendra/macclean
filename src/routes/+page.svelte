@@ -110,7 +110,7 @@
 	});
 </script>
 
-<div class="card mx-auto flex w-full max-w-[1800px] min-h-0 flex-1 flex-col p-5 sm:p-7">
+<div class="mx-auto flex w-full max-w-[1800px] min-h-0 flex-1 flex-col pt-1">
 	<AppHeader>
 		{#snippet actions()}
 			<IconButton label="What MacClean cleans" onclick={() => (showRules = true)}>

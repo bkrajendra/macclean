@@ -154,7 +154,9 @@ impl<F: FnMut(ScanEvent)> ScanRun<'_, F> {
             ino,
         };
 
-        self.total_bytes += size;
+        if !stored.is_locked() {
+            self.total_bytes += size;
+        }
         (self.emit)(ScanEvent::Candidate(stored.to_wire()));
         self.candidates.push(stored);
     }
@@ -476,7 +478,9 @@ fn build_summary(
     let mut total_bytes = 0u64;
 
     for c in candidates {
-        total_bytes += c.size_bytes;
+        if !c.is_locked() {
+            total_bytes += c.size_bytes;
+        }
         let e = cat.entry(c.category.label()).or_insert((c.category, 0, 0));
         e.1 += 1;
         e.2 += c.size_bytes;
