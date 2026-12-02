@@ -58,7 +58,7 @@ jobs:
     name: Build universal bundle
     needs: version
     if: needs.version.outputs.release == 'true'
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
         with:

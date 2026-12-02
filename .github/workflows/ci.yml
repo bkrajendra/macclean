@@ -37,7 +37,7 @@ jobs:
 
   rust:
     name: Rust (fmt · clippy · test)
-    runs-on: macos-14
+    runs-on: macos-15
     defaults:
       run:
         working-directory: src-tauri
@@ -58,7 +58,7 @@ jobs:
 
   tauri-build:
     name: Tauri build validation
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
