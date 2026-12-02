@@ -7,6 +7,6 @@
 	alt="MacClean"
 	width={size}
 	height={size}
-	class="rounded-[22%] shadow-[0_8px_20px_-6px_rgb(124_92_252/0.55)] {klass}"
+	class="drop-shadow-[0_6px_10px_rgb(124_92_252/0.4)] {klass}"
 	style="width:{size}px;height:{size}px"
 />

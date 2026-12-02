@@ -113,8 +113,8 @@
 	.head img {
 		width: 64px;
 		height: 64px;
-		border-radius: 16px;
-		box-shadow: 0 14px 30px -12px rgb(124 92 252 / 0.65);
+		/* the icon is a transparent cut-out: shadow its shape, not a clipped box */
+		filter: drop-shadow(0 10px 14px rgb(124 92 252 / 0.45));
 	}
 
 	h1 {
