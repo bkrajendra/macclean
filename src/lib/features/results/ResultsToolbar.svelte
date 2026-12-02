@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { Search } from '@lucide/svelte';
-	import Checkbox from '$lib/components/ui/Checkbox.svelte';
-	import Select from '$lib/components/ui/Select.svelte';
-	import { SORT_OPTIONS, type SortKey } from '$lib/utils/results';
-	import { formatBytesCompact, formatCount } from '$lib/utils/format';
-	import { scan } from '$lib/stores/scan.svelte';
+	import Checkbox from '#lib/components/ui/Checkbox.svelte';
+	import Select from '#lib/components/ui/Select.svelte';
+	import { SORT_OPTIONS, type SortKey } from '#lib/utils/results.ts';
+	import { formatBytesCompact, formatCount } from '#lib/utils/format.ts';
+	import { scan } from '#lib/stores/scan.svelte.ts';
 
 	const someVisibleSelected = $derived(
 		scan.visible.some((c) => scan.selectedIds.has(c.id)) && !scan.allVisibleSelected

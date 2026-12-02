@@ -2,8 +2,8 @@
 	import { X } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { cn } from '$lib/utils/cn';
-	import { easeOut, pop } from '$lib/utils/motion';
+	import { cn } from '#lib/utils/cn.ts';
+	import { easeOut, pop } from '#lib/utils/motion.ts';
 
 	let {
 		open = $bindable(false),

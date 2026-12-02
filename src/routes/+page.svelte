@@ -10,28 +10,28 @@
 		ShieldCheck,
 		Sun
 	} from '@lucide/svelte';
-	import AppHeader from '$lib/components/AppHeader.svelte';
-	import IconButton from '$lib/components/ui/IconButton.svelte';
-	import DashboardView from '$lib/features/dashboard/DashboardView.svelte';
-	import ScanningView from '$lib/features/scan/ScanningView.svelte';
-	import ResultsView from '$lib/features/results/ResultsView.svelte';
-	import CleaningView from '$lib/features/cleanup/CleaningView.svelte';
-	import CleanupSummaryView from '$lib/features/cleanup/CleanupSummaryView.svelte';
-	import ConfirmCleanupDialog from '$lib/features/cleanup/ConfirmCleanupDialog.svelte';
-	import ScanErrorsDialog from '$lib/features/results/ScanErrorsDialog.svelte';
-	import PermissionsDialog from '$lib/features/permissions/PermissionsDialog.svelte';
-	import RulesDialog from '$lib/features/rules/RulesDialog.svelte';
-	import AboutDialog from '$lib/features/about/AboutDialog.svelte';
-	import SettingsDialog from '$lib/features/settings/SettingsDialog.svelte';
-	import { api } from '$lib/api';
-	import { FALLBACK_SCOPES } from '$lib/constants/scopes';
-	import type { ScopeDescriptor } from '$lib/types/ipc';
-	import { scan } from '$lib/stores/scan.svelte';
-	import { system } from '$lib/stores/system.svelte';
-	import { toasts } from '$lib/stores/toast.svelte';
-	import { cleanMode } from '$lib/stores/cleanMode.svelte';
-	import { theme } from '$lib/stores/theme.svelte';
-	import { formatBytesCompact, formatCount } from '$lib/utils/format';
+	import AppHeader from '#lib/components/AppHeader.svelte';
+	import IconButton from '#lib/components/ui/IconButton.svelte';
+	import DashboardView from '#lib/features/dashboard/DashboardView.svelte';
+	import ScanningView from '#lib/features/scan/ScanningView.svelte';
+	import ResultsView from '#lib/features/results/ResultsView.svelte';
+	import CleaningView from '#lib/features/cleanup/CleaningView.svelte';
+	import CleanupSummaryView from '#lib/features/cleanup/CleanupSummaryView.svelte';
+	import ConfirmCleanupDialog from '#lib/features/cleanup/ConfirmCleanupDialog.svelte';
+	import ScanErrorsDialog from '#lib/features/results/ScanErrorsDialog.svelte';
+	import PermissionsDialog from '#lib/features/permissions/PermissionsDialog.svelte';
+	import RulesDialog from '#lib/features/rules/RulesDialog.svelte';
+	import AboutDialog from '#lib/features/about/AboutDialog.svelte';
+	import SettingsDialog from '#lib/features/settings/SettingsDialog.svelte';
+	import { api } from '#lib/api/index.ts';
+	import { FALLBACK_SCOPES } from '#lib/constants/scopes.ts';
+	import type { ScopeDescriptor } from '#lib/types/ipc.ts';
+	import { scan } from '#lib/stores/scan.svelte.ts';
+	import { system } from '#lib/stores/system.svelte.ts';
+	import { toasts } from '#lib/stores/toast.svelte.ts';
+	import { cleanMode } from '#lib/stores/cleanMode.svelte.ts';
+	import { theme } from '#lib/stores/theme.svelte.ts';
+	import { formatBytesCompact, formatCount } from '#lib/utils/format.ts';
 
 	const themeIcon = $derived(
 		theme.preference === 'system' ? Monitor : theme.preference === 'light' ? Sun : Moon

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Category, ScanCandidate } from '$lib/types/ipc';
+import type { Category, ScanCandidate } from '#lib/types/ipc.ts';
 import {
 	categoryBuckets,
 	EMPTY_FILTER,

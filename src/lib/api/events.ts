@@ -11,7 +11,7 @@ import type {
 	ScanProgress,
 	ScanStartedPayload,
 	ScanSummary
-} from '$lib/types/ipc';
+} from '#lib/types/ipc.ts';
 
 export const EVENTS = {
 	scanStarted: 'scan://started',

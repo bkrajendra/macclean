@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { LayoutGrid } from '@lucide/svelte';
-	import { iconFor } from '$lib/constants/categories';
-	import type { Category } from '$lib/types/ipc';
-	import { formatBytesCompact, formatCount } from '$lib/utils/format';
-	import { cn } from '$lib/utils/cn';
-	import { scan } from '$lib/stores/scan.svelte';
+	import { iconFor } from '#lib/constants/categories.ts';
+	import type { Category } from '#lib/types/ipc.ts';
+	import { formatBytesCompact, formatCount } from '#lib/utils/format.ts';
+	import { cn } from '#lib/utils/cn.ts';
+	import { scan } from '#lib/stores/scan.svelte.ts';
 
 	const active = $derived(scan.filterCategory);
 

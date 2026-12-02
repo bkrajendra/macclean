@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Check, Minus } from '@lucide/svelte';
-	import { cn } from '$lib/utils/cn';
+	import { cn } from '#lib/utils/cn.ts';
 
 	let {
 		checked = false,

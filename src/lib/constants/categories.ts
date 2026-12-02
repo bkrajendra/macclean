@@ -1,4 +1,4 @@
-import type { Category } from '$lib/types/ipc';
+import type { Category } from '#lib/types/ipc.ts';
 import {
 	Boxes,
 	Braces,

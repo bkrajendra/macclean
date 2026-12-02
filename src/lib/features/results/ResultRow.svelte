@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { File, Folder, FolderSymlink, Lock, SquareArrowOutUpRight } from '@lucide/svelte';
-	import Checkbox from '$lib/components/ui/Checkbox.svelte';
-	import CategoryChip from '$lib/components/CategoryChip.svelte';
-	import { api } from '$lib/api';
-	import type { ScanCandidate } from '$lib/types/ipc';
-	import { formatBytes, formatCount } from '$lib/utils/format';
-	import { toasts } from '$lib/stores/toast.svelte';
+	import Checkbox from '#lib/components/ui/Checkbox.svelte';
+	import CategoryChip from '#lib/components/CategoryChip.svelte';
+	import { api } from '#lib/api/index.ts';
+	import type { ScanCandidate } from '#lib/types/ipc.ts';
+	import { formatBytes, formatCount } from '#lib/utils/format.ts';
+	import { toasts } from '#lib/stores/toast.svelte.ts';
 
 	let {
 		candidate,

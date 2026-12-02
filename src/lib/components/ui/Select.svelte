@@ -1,7 +1,7 @@
 <script lang="ts" generics="T extends string">
 	import { ChevronDown } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
-	import { cn } from '$lib/utils/cn';
+	import { cn } from '#lib/utils/cn.ts';
 
 	let {
 		value = $bindable(),

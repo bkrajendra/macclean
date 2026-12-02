@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Dialog from '$lib/components/ui/Dialog.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import { formatCount } from '$lib/utils/format';
-	import type { ScanErrorKind } from '$lib/types/ipc';
-	import { scan } from '$lib/stores/scan.svelte';
+	import Dialog from '#lib/components/ui/Dialog.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import { formatCount } from '#lib/utils/format.ts';
+	import type { ScanErrorKind } from '#lib/types/ipc.ts';
+	import { scan } from '#lib/stores/scan.svelte.ts';
 
 	let { open = $bindable(false), onGrant }: { open?: boolean; onGrant?: () => void } = $props();
 

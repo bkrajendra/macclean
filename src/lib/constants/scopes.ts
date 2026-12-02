@@ -1,4 +1,4 @@
-import type { ScopeDescriptor } from '$lib/types/ipc';
+import type { ScopeDescriptor } from '#lib/types/ipc.ts';
 
 /** Fallback used when the backend `list_scopes` command is unreachable
  *  (e.g. `vite dev` outside the Tauri shell). Mirrors `scope::describe`. */

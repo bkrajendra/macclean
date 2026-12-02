@@ -1,5 +1,5 @@
-import { api } from '$lib/api';
-import type { PermissionStatus, SystemInfo } from '$lib/types/ipc';
+import { api } from '#lib/api/index.ts';
+import type { PermissionStatus, SystemInfo } from '#lib/types/ipc.ts';
 
 class SystemStore {
 	info = $state<SystemInfo | null>(null);

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { TriangleAlert } from '@lucide/svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import { system } from '$lib/stores/system.svelte';
-	import { updater } from '$lib/stores/updater.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import { system } from '#lib/stores/system.svelte.ts';
+	import { updater } from '#lib/stores/updater.svelte.ts';
 
 	function installLabel() {
 		if (!updater.installing) return 'Install & Restart';

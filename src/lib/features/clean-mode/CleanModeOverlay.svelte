@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { KeyboardOff, ShieldAlert, TriangleAlert } from '@lucide/svelte';
-	import Button from '$lib/components/ui/Button.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
 	import KeyboardMap from './KeyboardMap.svelte';
 	import { fade } from 'svelte/transition';
-	import { easeOut, pop } from '$lib/utils/motion';
-	import { cleanMode } from '$lib/stores/cleanMode.svelte';
+	import { easeOut, pop } from '#lib/utils/motion.ts';
+	import { cleanMode } from '#lib/stores/cleanMode.svelte.ts';
 </script>
 
 {#if cleanMode.active}

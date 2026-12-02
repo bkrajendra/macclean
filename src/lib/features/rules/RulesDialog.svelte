@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Dialog from '$lib/components/ui/Dialog.svelte';
-	import CategoryChip from '$lib/components/CategoryChip.svelte';
-	import { api } from '$lib/api';
-	import type { RuleInfo } from '$lib/types/ipc';
+	import Dialog from '#lib/components/ui/Dialog.svelte';
+	import CategoryChip from '#lib/components/CategoryChip.svelte';
+	import { api } from '#lib/api/index.ts';
+	import type { RuleInfo } from '#lib/types/ipc.ts';
 
 	let { open = $bindable(false) }: { open?: boolean } = $props();
 

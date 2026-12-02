@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { KeyboardOff, TriangleAlert } from '@lucide/svelte';
-	import Dialog from '$lib/components/ui/Dialog.svelte';
-	import Segmented from '$lib/components/ui/Segmented.svelte';
-	import Select from '$lib/components/ui/Select.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import type { Mode, ScopeDescriptor } from '$lib/types/ipc';
-	import { settings } from '$lib/stores/settings.svelte';
-	import { cleanMode } from '$lib/stores/cleanMode.svelte';
+	import Dialog from '#lib/components/ui/Dialog.svelte';
+	import Segmented from '#lib/components/ui/Segmented.svelte';
+	import Select from '#lib/components/ui/Select.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import type { Mode, ScopeDescriptor } from '#lib/types/ipc.ts';
+	import { settings } from '#lib/stores/settings.svelte.ts';
+	import { cleanMode } from '#lib/stores/cleanMode.svelte.ts';
 	import { slide } from 'svelte/transition';
-	import { easeOut } from '$lib/utils/motion';
-	import { api } from '$lib/api';
+	import { easeOut } from '#lib/utils/motion.ts';
+	import { api } from '#lib/api/index.ts';
 
 	let { open = $bindable(false), scopes }: { open?: boolean; scopes: ScopeDescriptor[] } = $props();
 

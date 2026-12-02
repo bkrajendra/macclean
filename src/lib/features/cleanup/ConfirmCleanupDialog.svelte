@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { ShieldAlert } from '@lucide/svelte';
-	import Dialog from '$lib/components/ui/Dialog.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Checkbox from '$lib/components/ui/Checkbox.svelte';
-	import CategoryChip from '$lib/components/CategoryChip.svelte';
-	import { formatBytes, formatBytesCompact, formatCount } from '$lib/utils/format';
-	import { scan } from '$lib/stores/scan.svelte';
+	import Dialog from '#lib/components/ui/Dialog.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Checkbox from '#lib/components/ui/Checkbox.svelte';
+	import CategoryChip from '#lib/components/CategoryChip.svelte';
+	import { formatBytes, formatBytesCompact, formatCount } from '#lib/utils/format.ts';
+	import { scan } from '#lib/stores/scan.svelte.ts';
 
 	let { open = $bindable(false), onconfirm }: { open?: boolean; onconfirm: () => void } = $props();
 

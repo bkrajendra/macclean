@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { HelpCircle, Play, Zap } from '@lucide/svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Segmented from '$lib/components/ui/Segmented.svelte';
-	import Select from '$lib/components/ui/Select.svelte';
-	import StepHeading from '$lib/components/StepHeading.svelte';
-	import PermissionNotice from '$lib/features/permissions/PermissionNotice.svelte';
-	import type { Mode, ScopeDescriptor } from '$lib/types/ipc';
-	import { settings } from '$lib/stores/settings.svelte';
-	import { scan } from '$lib/stores/scan.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Segmented from '#lib/components/ui/Segmented.svelte';
+	import Select from '#lib/components/ui/Select.svelte';
+	import StepHeading from '#lib/components/StepHeading.svelte';
+	import PermissionNotice from '#lib/features/permissions/PermissionNotice.svelte';
+	import type { Mode, ScopeDescriptor } from '#lib/types/ipc.ts';
+	import { settings } from '#lib/stores/settings.svelte.ts';
+	import { scan } from '#lib/stores/scan.svelte.ts';
 
 	let {
 		scopes,

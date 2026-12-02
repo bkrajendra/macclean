@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { Clock, FileMinus, PieChart, ShieldCheck, Sparkles } from '@lucide/svelte';
-	import StepHeading from '$lib/components/StepHeading.svelte';
-	import CircularProgress from '$lib/components/CircularProgress.svelte';
-	import OrbitField, { type OrbitItem } from '$lib/components/OrbitField.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
-	import { iconFor } from '$lib/constants/categories';
+	import StepHeading from '#lib/components/StepHeading.svelte';
+	import CircularProgress from '#lib/components/CircularProgress.svelte';
+	import OrbitField, { type OrbitItem } from '#lib/components/OrbitField.svelte';
+	import StatTile from '#lib/components/StatTile.svelte';
+	import { iconFor } from '#lib/constants/categories.ts';
 	import {
 		formatBytesCompact,
 		formatCount,
 		formatDuration,
 		formatPercent
-	} from '$lib/utils/format';
-	import { scan } from '$lib/stores/scan.svelte';
+	} from '#lib/utils/format.ts';
+	import { scan } from '#lib/stores/scan.svelte.ts';
 
 	let now = $state(Date.now());
 	const startedAt = Date.now();

@@ -1025,8 +1025,7 @@ Expected major files should include something similar to:
 
 ```text
 package.json
-vite.config.ts
-svelte.config.js
+vite.config.ts   # also holds the SvelteKit config (SvelteKit 3 no longer reads svelte.config.js)
 tsconfig.json
 
 src/

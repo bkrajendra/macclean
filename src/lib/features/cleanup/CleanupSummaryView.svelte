@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { ArrowLeft, CircleCheck, RotateCw, Sparkles } from '@lucide/svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import CircularProgress from '$lib/components/CircularProgress.svelte';
-	import { formatBytes, formatBytesCompact, formatCount } from '$lib/utils/format';
-	import type { DeleteStatus } from '$lib/types/ipc';
-	import { scan } from '$lib/stores/scan.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import CircularProgress from '#lib/components/CircularProgress.svelte';
+	import { formatBytes, formatBytesCompact, formatCount } from '#lib/utils/format.ts';
+	import type { DeleteStatus } from '#lib/types/ipc.ts';
+	import { scan } from '#lib/stores/scan.svelte.ts';
 
 	const result = $derived(scan.cleanupResult);
 

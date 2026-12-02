@@ -6,13 +6,13 @@
 
 <script lang="ts">
 	import { RotateCw, ShieldAlert, X } from '@lucide/svelte';
-	import Button from '$lib/components/ui/Button.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
 	import { slide } from 'svelte/transition';
-	import { easeOut } from '$lib/utils/motion';
-	import { api } from '$lib/api';
-	import type { Scope } from '$lib/types/ipc';
-	import { system } from '$lib/stores/system.svelte';
-	import { toasts } from '$lib/stores/toast.svelte';
+	import { easeOut } from '#lib/utils/motion.ts';
+	import { api } from '#lib/api/index.ts';
+	import type { Scope } from '#lib/types/ipc.ts';
+	import { system } from '#lib/stores/system.svelte.ts';
+	import { toasts } from '#lib/stores/toast.svelte.ts';
 
 	let { scope, onDetails }: { scope: Scope; onDetails?: () => void } = $props();
 

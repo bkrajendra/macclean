@@ -13,7 +13,7 @@ import type {
 	ScanProgress,
 	ScopeDescriptor,
 	SystemInfo
-} from '$lib/types/ipc';
+} from '#lib/types/ipc.ts';
 
 export const api = {
 	getSystemInfo: () => invoke<SystemInfo>('get_system_info'),

@@ -8,16 +8,16 @@
 		Sparkles,
 		Trash2
 	} from '@lucide/svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import VirtualList from '$lib/components/VirtualList.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import StatTile from '#lib/components/StatTile.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import VirtualList from '#lib/components/VirtualList.svelte';
 	import ResultsSidebar from './ResultsSidebar.svelte';
 	import ResultsToolbar from './ResultsToolbar.svelte';
 	import ResultRow from './ResultRow.svelte';
-	import type { ScanCandidate } from '$lib/types/ipc';
-	import { formatBytesCompact, formatCount, formatDuration } from '$lib/utils/format';
-	import { scan } from '$lib/stores/scan.svelte';
+	import type { ScanCandidate } from '#lib/types/ipc.ts';
+	import { formatBytesCompact, formatCount, formatDuration } from '#lib/utils/format.ts';
+	import { scan } from '#lib/stores/scan.svelte.ts';
 
 	let { onConfirmClean, onShowErrors }: { onConfirmClean: () => void; onShowErrors: () => void } =
 		$props();

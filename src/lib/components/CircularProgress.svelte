@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { clamp } from '$lib/utils/format';
+	import { clamp } from '#lib/utils/format.ts';
 
 	let {
 		size = 260,

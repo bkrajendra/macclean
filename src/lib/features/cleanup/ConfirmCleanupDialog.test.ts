@@ -2,15 +2,15 @@ import { flushSync } from 'svelte';
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ScanCandidate, ScanSummary } from '$lib/types/ipc';
-import type { ScanEventHandlers } from '$lib/api/events';
+import type { ScanCandidate, ScanSummary } from '#lib/types/ipc.ts';
+import type { ScanEventHandlers } from '#lib/api/events.ts';
 
 const hoisted = vi.hoisted(() => ({
 	scanHandlers: {} as ScanEventHandlers,
 	api: { startScan: vi.fn(async () => 's1'), deleteSelected: vi.fn(), cancelScan: vi.fn() }
 }));
-vi.mock('$lib/api', () => ({ api: hoisted.api }));
-vi.mock('$lib/api/events', () => ({
+vi.mock('#lib/api/index.ts', () => ({ api: hoisted.api }));
+vi.mock('#lib/api/events.ts', () => ({
 	EVENTS: {},
 	subscribeScan: vi.fn(async (h: ScanEventHandlers) => {
 		hoisted.scanHandlers = h;
@@ -19,7 +19,7 @@ vi.mock('$lib/api/events', () => ({
 	subscribeCleanup: vi.fn(async () => () => {})
 }));
 
-const { scan } = await import('$lib/stores/scan.svelte');
+const { scan } = await import('#lib/stores/scan.svelte.ts');
 const ConfirmCleanupDialog = (await import('./ConfirmCleanupDialog.svelte')).default;
 
 function cand(id: string, bytes: number): ScanCandidate {

@@ -1,5 +1,5 @@
 /** Pure filter / sort / rollup helpers for scan results (fully unit-tested). */
-import type { Category, ScanCandidate } from '$lib/types/ipc';
+import type { Category, ScanCandidate } from '#lib/types/ipc.ts';
 
 export type SortKey = 'sizeDesc' | 'sizeAsc' | 'countDesc' | 'pathAsc' | 'pathDesc';
 

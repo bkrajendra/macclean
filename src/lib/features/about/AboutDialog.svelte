@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Dialog from '$lib/components/ui/Dialog.svelte';
-	import Logo from '$lib/components/Logo.svelte';
-	import { formatBytesCompact } from '$lib/utils/format';
-	import { system } from '$lib/stores/system.svelte';
+	import Dialog from '#lib/components/ui/Dialog.svelte';
+	import Logo from '#lib/components/Logo.svelte';
+	import { formatBytesCompact } from '#lib/utils/format.ts';
+	import { system } from '#lib/stores/system.svelte.ts';
 
 	let { open = $bindable(false) }: { open?: boolean } = $props();
 	const info = $derived(system.info);

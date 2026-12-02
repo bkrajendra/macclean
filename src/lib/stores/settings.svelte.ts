@@ -1,4 +1,4 @@
-import type { Mode, ScanOptions, Scope } from '$lib/types/ipc';
+import type { Mode, ScanOptions, Scope } from '#lib/types/ipc.ts';
 
 const KEY = 'macclean.settings.v1';
 

@@ -1,7 +1,7 @@
 import { SvelteSet } from 'svelte/reactivity';
 import type { UnlistenFn } from '@tauri-apps/api/event';
-import { api } from '$lib/api';
-import { subscribeCleanup, subscribeScan } from '$lib/api/events';
+import { api } from '#lib/api/index.ts';
+import { subscribeCleanup, subscribeScan } from '#lib/api/events.ts';
 import type {
 	Category,
 	CleanupProgressPayload,
@@ -11,7 +11,7 @@ import type {
 	ScanOptions,
 	ScanProgress,
 	ScanSummary
-} from '$lib/types/ipc';
+} from '#lib/types/ipc.ts';
 import {
 	categoryBuckets,
 	EMPTY_FILTER,
@@ -20,7 +20,7 @@ import {
 	sumBytes,
 	type ResultsFilter,
 	type SortKey
-} from '$lib/utils/results';
+} from '#lib/utils/results.ts';
 
 export type Phase = 'idle' | 'scanning' | 'results' | 'cleaning' | 'summary';
 

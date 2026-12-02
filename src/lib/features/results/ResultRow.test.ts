@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import type { ScanCandidate } from '$lib/types/ipc';
+import type { ScanCandidate } from '#lib/types/ipc.ts';
 import ResultRow from './ResultRow.svelte';
 
-vi.mock('$lib/api', () => ({ api: { revealInFinder: vi.fn() } }));
+vi.mock('#lib/api/index.ts', () => ({ api: { revealInFinder: vi.fn() } }));
 
 const candidate: ScanCandidate = {
 	id: 'x1',

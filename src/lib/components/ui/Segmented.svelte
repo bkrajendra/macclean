@@ -1,5 +1,5 @@
 <script lang="ts" generics="T extends string">
-	import { cn } from '$lib/utils/cn';
+	import { cn } from '#lib/utils/cn.ts';
 
 	let {
 		value = $bindable(),

@@ -6,8 +6,8 @@
  * out. Mouse input is never touched by the lock, so that button always works.
  */
 import { listen, type UnlistenFn } from '@tauri-apps/api/event';
-import { api } from '$lib/api';
-import { EVENTS } from '$lib/api/events';
+import { api } from '#lib/api/index.ts';
+import { EVENTS } from '#lib/api/events.ts';
 
 const KEY_FLASH_MS = 220;
 

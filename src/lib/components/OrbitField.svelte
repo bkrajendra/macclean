@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Check, LoaderCircle, type LucideIcon } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
-	import { pop } from '$lib/utils/motion';
+	import { pop } from '#lib/utils/motion.ts';
 
 	export interface OrbitItem {
 		label: string;

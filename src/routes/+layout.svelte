@@ -2,14 +2,14 @@
 	import '../app.css';
 	import { onMount } from 'svelte';
 	import type { Snippet } from 'svelte';
-	import TitleBar from '$lib/components/TitleBar.svelte';
-	import Toaster from '$lib/components/Toaster.svelte';
-	import VersionFooter from '$lib/components/VersionFooter.svelte';
-	import CleanModeOverlay from '$lib/features/clean-mode/CleanModeOverlay.svelte';
-	import { settings } from '$lib/stores/settings.svelte';
-	import { system } from '$lib/stores/system.svelte';
-	import { theme } from '$lib/stores/theme.svelte';
-	import { updater } from '$lib/stores/updater.svelte';
+	import TitleBar from '#lib/components/TitleBar.svelte';
+	import Toaster from '#lib/components/Toaster.svelte';
+	import VersionFooter from '#lib/components/VersionFooter.svelte';
+	import CleanModeOverlay from '#lib/features/clean-mode/CleanModeOverlay.svelte';
+	import { settings } from '#lib/stores/settings.svelte.ts';
+	import { system } from '#lib/stores/system.svelte.ts';
+	import { theme } from '#lib/stores/theme.svelte.ts';
+	import { updater } from '#lib/stores/updater.svelte.ts';
 
 	let { children }: { children: Snippet } = $props();
 

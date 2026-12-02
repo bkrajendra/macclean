@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from '@lucide/svelte';
 	import { flip } from 'svelte/animate';
-	import { easeOut, pop } from '$lib/utils/motion';
-	import { toasts } from '$lib/stores/toast.svelte';
+	import { easeOut, pop } from '#lib/utils/motion.ts';
+	import { toasts } from '#lib/stores/toast.svelte.ts';
 
 	const meta = {
 		info: { icon: Info, ring: 'text-brand' },

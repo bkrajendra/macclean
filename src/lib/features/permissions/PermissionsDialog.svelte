@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { Check, FolderOpen, X } from '@lucide/svelte';
-	import Dialog from '$lib/components/ui/Dialog.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import { api } from '$lib/api';
-	import { shortenPath } from '$lib/utils/format';
-	import { system } from '$lib/stores/system.svelte';
-	import { toasts } from '$lib/stores/toast.svelte';
+	import Dialog from '#lib/components/ui/Dialog.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import { api } from '#lib/api/index.ts';
+	import { shortenPath } from '#lib/utils/format.ts';
+	import { system } from '#lib/stores/system.svelte.ts';
+	import { toasts } from '#lib/stores/toast.svelte.ts';
 
 	let { open = $bindable(false) }: { open?: boolean } = $props();
 

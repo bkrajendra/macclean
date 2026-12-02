@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { chipFor } from '$lib/constants/categories';
-	import type { Category } from '$lib/types/ipc';
-	import { cn } from '$lib/utils/cn';
+	import { chipFor } from '#lib/constants/categories.ts';
+	import type { Category } from '#lib/types/ipc.ts';
+	import { cn } from '#lib/utils/cn.ts';
 
 	let { category, class: klass = '' }: { category: Category; class?: string } = $props();
 	const chip = $derived(chipFor(category));

@@ -11,15 +11,20 @@
 		Sparkles,
 		Wrench
 	} from '@lucide/svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import StepHeading from '$lib/components/StepHeading.svelte';
-	import CircularProgress from '$lib/components/CircularProgress.svelte';
-	import OrbitField, { type OrbitItem } from '$lib/components/OrbitField.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
-	import { iconFor } from '$lib/constants/categories';
-	import { formatBytesCompact, formatCount, formatDuration, shortenPath } from '$lib/utils/format';
-	import { scan } from '$lib/stores/scan.svelte';
-	import { system } from '$lib/stores/system.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import StepHeading from '#lib/components/StepHeading.svelte';
+	import CircularProgress from '#lib/components/CircularProgress.svelte';
+	import OrbitField, { type OrbitItem } from '#lib/components/OrbitField.svelte';
+	import StatTile from '#lib/components/StatTile.svelte';
+	import { iconFor } from '#lib/constants/categories.ts';
+	import {
+		formatBytesCompact,
+		formatCount,
+		formatDuration,
+		shortenPath
+	} from '#lib/utils/format.ts';
+	import { scan } from '#lib/stores/scan.svelte.ts';
+	import { system } from '#lib/stores/system.svelte.ts';
 
 	let now = $state(Date.now());
 	$effect(() => {

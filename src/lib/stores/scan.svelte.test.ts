@@ -1,7 +1,7 @@
 import { flushSync } from 'svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { DeleteResult, ScanCandidate, ScanOptions, ScanSummary } from '$lib/types/ipc';
-import type { CleanupEventHandlers, ScanEventHandlers } from '$lib/api/events';
+import type { DeleteResult, ScanCandidate, ScanOptions, ScanSummary } from '#lib/types/ipc.ts';
+import type { CleanupEventHandlers, ScanEventHandlers } from '#lib/api/events.ts';
 
 const hoisted = vi.hoisted(() => ({
 	scanHandlers: {} as ScanEventHandlers,
@@ -14,8 +14,8 @@ const hoisted = vi.hoisted(() => ({
 	}
 }));
 
-vi.mock('$lib/api', () => ({ api: hoisted.api }));
-vi.mock('$lib/api/events', () => ({
+vi.mock('#lib/api/index.ts', () => ({ api: hoisted.api }));
+vi.mock('#lib/api/events.ts', () => ({
 	EVENTS: {},
 	subscribeScan: vi.fn(async (h: ScanEventHandlers) => {
 		hoisted.scanHandlers = h;
